@@ -30,6 +30,31 @@ tape('indexOf multiple byte needles across buffer boundaries', (t) => {
   t.end()
 })
 
+tape('indexOf multiple byte needles across empty buffers', (t) => {
+  const bl = new BufferList(['abc', '', '', 'de', '', 'fg'])
+
+  t.equal(bl.indexOf('cdef'), 2)
+  t.equal(bl.indexOf('cdef', 2), 2)
+  t.equal(bl.indexOf('cdef', 3), -1)
+  t.equal(bl.indexOf('efg'), 4)
+  t.equal(bl.indexOf('cdx'), -1)
+
+  t.end()
+})
+
+;(typeof structuredClone === 'function') && tape('indexOf with a detached trailing buffer', (t) => {
+  const bl = new BufferList()
+  const tail = new Uint8Array([0x62])
+
+  bl.append(Buffer.from('a'))
+  bl.append(tail)
+  structuredClone(tail.buffer, { transfer: [tail.buffer] })
+
+  t.equal(bl.indexOf('ab'), -1)
+
+  t.end()
+})
+
 tape('indexOf takes a Uint8Array search', (t) => {
   const bl = new BufferList(['abcdefg', 'abcdefg'])
   const search = new Uint8Array([102, 103, 97, 98, 99]) // fgabc
