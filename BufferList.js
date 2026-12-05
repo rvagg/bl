@@ -46,21 +46,6 @@ export class BufferList {
     return [0, 0]
   }
 
-  /**
-   * @param {[number, number]} blOffset
-   * @returns {number}
-   */
-  _reverseOffset (blOffset) {
-    const bufferId = blOffset[0]
-    let offset = blOffset[1]
-
-    for (let i = 0; i < bufferId; i++) {
-      offset += this._bufs[i].length
-    }
-
-    return offset
-  }
-
   /** @returns {Buffer[]} */
   getBuffers () {
     return this._bufs
@@ -446,24 +431,6 @@ export class BufferList {
     }
 
     return -1
-  }
-
-  /**
-   * @param {number} offset
-   * @param {Buffer | Uint8Array} search
-   * @returns {boolean}
-   */
-  _match (offset, search) {
-    if (this.length - offset < search.length) {
-      return false
-    }
-
-    for (let searchOffset = 0; searchOffset < search.length; searchOffset++) {
-      if (this.get(offset + searchOffset) !== search[searchOffset]) {
-        return false
-      }
-    }
-    return true
   }
 
   // Used internally by the class and also as an indicator of this object being
