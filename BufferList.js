@@ -396,6 +396,7 @@ export class BufferList {
     const blOffset = this._offset(offset)
     let blIndex = blOffset[0] // index of which internal buffer we're working on
     let buffOffset = blOffset[1] // offset of the internal buffer we're working on
+    let buffStart = this._reverseOffset([blIndex, 0]) // list offset of the internal buffer
 
     // scan over each buffer
     for (; blIndex < this._bufs.length; blIndex++) {
@@ -408,14 +409,31 @@ export class BufferList {
           const nativeSearchResult = buff.indexOf(/** @type {any} */ (search), buffOffset)
 
           if (nativeSearchResult !== -1) {
-            return this._reverseOffset([blIndex, nativeSearchResult])
+            return buffStart + nativeSearchResult
           }
 
           buffOffset = buff.length - search.length + 1 // end of native search window
         } else {
-          const revOffset = this._reverseOffset([blIndex, buffOffset])
+          // skip the offsets where the first byte differs, no match can start there
+          const first = search[0]
+          while (buffOffset < buff.length && buff[buffOffset] !== first) {
+            buffOffset++
+          }
 
-          if (this._match(revOffset, search)) {
+          if (buffOffset >= buff.length) {
+            break
+          }
+
+          const revOffset = buffStart + buffOffset
+
+          if (this.length - revOffset < search.length) {
+            // not enough bytes left for a match here or at any later offset
+            return -1
+          }
+
+          // like get(0), a match at offset 0 reads the first buffer even when it is empty
+          if ((revOffset !== 0 || this._bufs[0].length !== 0) &&
+            matchAcross(this._bufs, blIndex, buffOffset, search)) {
             return revOffset
           }
 
@@ -423,6 +441,7 @@ export class BufferList {
         }
       }
 
+      buffStart += buff.length
       buffOffset = 0
     }
 
@@ -506,6 +525,33 @@ for (const m in methods) {
       return /** @type {any} */ (this.slice(offset, offset + size))[m](0)
     }
   }
+}
+
+/**
+ * Compare `search` with the bytes that start at `bufs[index][offset]` and
+ * may continue into the next buffers. The caller checks that enough bytes
+ * are left in the list.
+ * @param {Buffer[]} bufs
+ * @param {number} index
+ * @param {number} offset
+ * @param {Buffer | Uint8Array} search
+ * @returns {boolean}
+ */
+function matchAcross (bufs, index, offset, search) {
+  let buff = bufs[index]
+
+  for (let i = 0; i < search.length; i++, offset++) {
+    while (offset >= buff.length) {
+      offset -= buff.length
+      buff = bufs[++index]
+    }
+
+    if (buff[offset] !== search[i]) {
+      return false
+    }
+  }
+
+  return true
 }
 
 export default BufferList
