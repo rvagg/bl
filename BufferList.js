@@ -396,7 +396,7 @@ export class BufferList {
     const blOffset = this._offset(offset)
     let blIndex = blOffset[0] // index of which internal buffer we're working on
     let buffOffset = blOffset[1] // offset of the internal buffer we're working on
-    let buffStart = this._reverseOffset([blIndex, 0]) // list offset of the internal buffer
+    let buffStart = offset - buffOffset // list offset of the internal buffer
 
     // scan over each buffer
     for (; blIndex < this._bufs.length; blIndex++) {
@@ -529,8 +529,8 @@ for (const m in methods) {
 
 /**
  * Compare `search` with the bytes that start at `bufs[index][offset]` and
- * may continue into the next buffers. The caller checks that enough bytes
- * are left in the list.
+ * may continue into the next buffers. It returns false if the buffers end
+ * before `search` ends.
  * @param {Buffer[]} bufs
  * @param {number} index
  * @param {number} offset
@@ -544,6 +544,10 @@ function matchAcross (bufs, index, offset, search) {
     while (offset >= buff.length) {
       offset -= buff.length
       buff = bufs[++index]
+
+      if (buff === undefined) {
+        return false
+      }
     }
 
     if (buff[offset] !== search[i]) {
