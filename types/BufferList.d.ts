@@ -14,11 +14,6 @@ export declare class BufferList {
      * @returns {[number, number]}
      */
     _offset(offset: number): [number, number];
-    /**
-     * @param {[number, number]} blOffset
-     * @returns {number}
-     */
-    _reverseOffset(blOffset: [number, number]): number;
     /** @returns {Buffer[]} */
     getBuffers(): Buffer[];
     /**
@@ -88,12 +83,6 @@ export declare class BufferList {
      * @returns {number}
      */
     indexOf(search: string | number | Buffer | BufferList | Uint8Array, offset?: number | string, encoding?: BufferEncoding): number;
-    /**
-     * @param {number} offset
-     * @param {Buffer | Uint8Array} search
-     * @returns {boolean}
-     */
-    _match(offset: number, search: Buffer | Uint8Array): boolean;
     /**
      * @param {any} b
      * @returns {b is BufferList}
