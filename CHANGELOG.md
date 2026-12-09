@@ -1,3 +1,13 @@
+## [7.0.20](https://github.com/rvagg/bl/compare/v7.0.19...v7.0.20) (2026-12-09)
+
+### Performance Improvements
+
+* compare chunk bytes directly in indexOf ([#196](https://github.com/rvagg/bl/issues/196)) ([263f07c](https://github.com/rvagg/bl/commit/263f07cd18c943c93ae42b9f7719ad8b09cacd42))
+
+### Trivial Changes
+
+* **no-release:** don't release for devDep and Actions bumps ([#195](https://github.com/rvagg/bl/issues/195)) ([fb6c4cd](https://github.com/rvagg/bl/commit/fb6c4cd467f22633946ce7a451bd9d876314bed5))
+
 ## [7.0.19](https://github.com/rvagg/bl/compare/v7.0.18...v7.0.19) (2026-11-25)
 
 ### Bug Fixes
