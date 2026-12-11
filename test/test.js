@@ -42,6 +42,12 @@ if (process.browser) {
   )
 }
 
+tape('constructors retain zero as a number', function (t) {
+  t.equal(new BufferList(0).toString(), '0')
+  t.equal(new BufferListStream(0).toString(), '0')
+  t.end()
+})
+
 tape('single bytes from single buffer', function (t) {
   const bl = new BufferListStream()
 
