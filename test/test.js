@@ -42,6 +42,14 @@ if (process.browser) {
   )
 }
 
+tape('constructors preserve numeric inputs', function (t) {
+  for (const value of [0, -0, Infinity, -Infinity, NaN, 42.5]) {
+    t.equal(new BufferList(value).toString(), String(value))
+    t.equal(new BufferListStream(value).toString(), String(value))
+  }
+  t.end()
+})
+
 tape('single bytes from single buffer', function (t) {
   const bl = new BufferListStream()
 
