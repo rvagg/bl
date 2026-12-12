@@ -41,7 +41,7 @@ export class BufferListStream extends Duplex {
     /** @type {number} */
     this.length = 0
 
-    if (callback || callback === 0) {
+    if (callback || typeof callback === 'number') {
       /** @type {any} */ (this).append(callback)
     }
   }

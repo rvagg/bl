@@ -42,9 +42,11 @@ if (process.browser) {
   )
 }
 
-tape('constructors retain zero as a number', function (t) {
-  t.equal(new BufferList(0).toString(), '0')
-  t.equal(new BufferListStream(0).toString(), '0')
+tape('constructors preserve numeric inputs', function (t) {
+  for (const value of [0, -0, Infinity, -Infinity, NaN, 42.5]) {
+    t.equal(new BufferList(value).toString(), String(value))
+    t.equal(new BufferListStream(value).toString(), String(value))
+  }
   t.end()
 })
 

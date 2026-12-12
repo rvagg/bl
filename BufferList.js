@@ -14,7 +14,7 @@ export class BufferList {
     /** @type {number} */
     this.length = 0
     Object.defineProperty(this, symbol, { value: true })
-    if (buf || buf === 0) {
+    if (buf || typeof buf === 'number') {
       this.append(buf)
     }
   }
