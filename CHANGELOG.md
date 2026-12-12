@@ -1,3 +1,13 @@
+## [7.0.21](https://github.com/rvagg/bl/compare/v7.0.20...v7.0.21) (2026-12-12)
+
+### Bug Fixes
+
+* preserve zero in buffer list constructors ([#198](https://github.com/rvagg/bl/issues/198)) ([cb7d3a3](https://github.com/rvagg/bl/commit/cb7d3a347d5288361069192314e7c40922b6190e))
+
+### Trivial Changes
+
+* **deps:** bump actions/setup-node from 7.1.0 to 7.2.0 ([#197](https://github.com/rvagg/bl/issues/197)) ([0a076dd](https://github.com/rvagg/bl/commit/0a076dd1be8aad550faa6cf0a04428325cd4d0d3))
+
 ## [7.0.20](https://github.com/rvagg/bl/compare/v7.0.19...v7.0.20) (2026-12-09)
 
 ### Performance Improvements
