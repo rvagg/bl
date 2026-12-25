@@ -1,6 +1,7 @@
 # bl *(BufferList)*
 
 [![NPM](https://nodei.co/npm/bl.svg?style=flat&data=n,v&color=blue)](https://nodei.co/npm/bl/)
+[![Socket Badge](https://badge.socket.dev/npm/package/bl)](https://socket.dev/npm/package/bl)
 
 **A Node.js Buffer list collector, reader and streamer thingy.**
 
